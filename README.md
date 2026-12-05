@@ -515,7 +515,7 @@ Para aislar el efecto del anti-windup desactivé las mejoras del P (sin rampa ni
 
 ## 8. Costo en RAM
 
-Estas mejoras no son gratis, y se pagan con RAM, tanto en el `struct` como en la pila de `PID_Compute`.
+Estas mejoras agregaron costo en RAM, tanto en el `struct` como en la pila de `PID_Compute`.
 
 **En el `struct` (por instancia):**
 
