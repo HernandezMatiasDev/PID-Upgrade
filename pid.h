@@ -70,4 +70,4 @@ void PID_SetRate(PIDController *pid, float rate);
 // Cambia el filtro del objetivo (no acepta negativos)
 void PID_SetTfFilter(PIDController *pid, float tf_filter);
 
-#endif // PID_H
+#endif
