@@ -1,6 +1,6 @@
 # PID genérico en C — versión mejorada
 
-Este repositorio contiene la **versión mejorada** de mi controlador PID genérico en C (`pid.c` / `pid.h`). Sigue siendo portable, sin `malloc`, sin variables globales y sin más dependencia que `<stdint.h>`.
+Este repositorio contiene la **versión mejorada** de mi controlador PID genérico en C (`pid.c` / `pid.h`). Sigue siendo portable, sin malloc, sin variables globales y sin más dependencia que `<stdint.h>`.
 
 La primera versión, junto con el informe técnico y la simulación original, está en otro repositorio: <https://github.com/HernandezMatiasDev/PID>. Acá no está el código viejo; cuando lo comparo, lo hago con fragmentos de esa versión para que se entienda qué cambió y por qué.
 
@@ -38,7 +38,7 @@ Lo primero que cambió es la **forma de usar** el controlador. Hay más funcione
 | `PID_SetIntegral` | `PID_SetIntegralSum` | (la funcion PID_SetIntegralSum ahora se llama PID_SetIntegral) |
 | Setters individuales | no existían | `SetKp`, `SetKi`, `SetKd`, `SetTt`, `SetDerivFilter`, `SetDeadband`, `SetRate`, `SetTfFilter` |
 
-`PID_SetTarget`, `PID_Reset` y `PID_SetIntegral` siguen existiendo, pero su comportamiento interno cambió (más abajo).
+`PID_SetTarget`, `PID_Reset` y `PID_SetIntegral` siguen existiendo, pero su comportamiento interno cambió.
 
 ### 1.2 Modificar todo junto o por separado
 
