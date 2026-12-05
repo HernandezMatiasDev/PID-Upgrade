@@ -103,8 +103,6 @@ void PID_SetOutputLimits(PIDController *pid, float out_max, float out_min)
 }
 
 // Deja el estado en cero y aplica la configuración. 
-// La rampa y el filtro se inicializan en el primer Compute
-// Es la función que se llama al principio para configurar el PID.
 void PID_Init(PIDController *pid, float kp, float ki, float kd, float Tt, float rate, float tf_filter,
               float k_deriv_filter, float out_max, float out_min, float  deadband)
 {
@@ -154,11 +152,9 @@ void PID_SetIntegral(PIDController *pid, float integral)
 
 
 // Calcula la salida del PID. Se llama en cada ciclo con la posición actual y el tiempo transcurrido (s)
-// Feedforward es una salida extra que se suma al PID
 float PID_Compute(PIDController *pid, int32_t current_position, float delta_time, float Feedforward)
 {
 
-    // Primer ciclo: la rampa y el filtro empiezan en la posición actual, así no hay salto
     if (pid->initialized)
     {
         pid->previous_position = current_position;
@@ -169,7 +165,7 @@ float PID_Compute(PIDController *pid, int32_t current_position, float delta_time
 
     // Calculamos p 
 
-    // Rampa: acerca el offset a 0 como máximo 'rate * dt' por ciclo (limita la velocidad)
+    // Rampa: acerca el offset a 0 como máximo 'rate * dt' por ciclo
     if (pid->rate > 0.0f) 
     {
         float step = pid->rate * delta_time;
@@ -197,12 +193,11 @@ float PID_Compute(PIDController *pid, int32_t current_position, float delta_time
         pid->filt_offset = pid->ramp_offset;
     }
 
-    // Error (con offset de rampa/filtro): se usan en P, I y la deadband.
+    // Error
     float error = (float)(pid->target - current_position) + pid->filt_offset;
 
 
-    // Zona muerta: ignora errores chicos
-    // resta el ancho de la banda a los grandes
+    // Zona muerta
     if (error > pid->deadband)      
     {
         error = error - pid->deadband;
