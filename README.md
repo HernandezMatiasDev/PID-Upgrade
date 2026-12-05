@@ -141,7 +141,7 @@ Elegí pasarlo como parámetro por estas razones:
 ### Cómo se integra con el resto
 
 - **Entra en el anti-windup.** Como `Feedforward` forma parte de `raw_output`, la saturación y la descarga de la integral (sección 7) lo tienen en cuenta.
-- **La integral no pelea contra él.** El límite duro final es `[out_min − FF, out_max − FF]`: a la integral solo le queda el rango que sobra después del feedforward.
+- **La integral no pelea contra él.** El límite es `[out_min − FF, out_max − FF]`.
 - **Con un feedforward igual al peso, el error estacionario de un P puro desaparece.** En equilibrio `Kp·e + FF = m·g`, y con `FF = m·g` queda `e = 0`. La integral solo tiene que corregir lo que el modelo no conocía.
 
 ---
