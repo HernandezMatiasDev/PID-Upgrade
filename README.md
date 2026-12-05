@@ -406,7 +406,7 @@ Esto explica por qué el ruido es **proporcional a la señal**: crece en el pico
 | El del cuadro actual (como estaba) | ≈ 13 |
 | El que se usó para mover la posición | ≈ 0,3 |
 
-Con el `dt` correcto el ruido baja unas 40 veces y queda al nivel de la cuantización. Además, con el `dt` del cuadro actual el ruido era unas 50 veces mayor cuando la derivada era grande que cuando era chica, como corresponde a un error proporcional a la señal. El filtro de `0,48 s` de la captura siguiente limpiaba la señal, pero en realidad estaba tapando este desfase en vez de resolverlo.
+Con el `dt` correcto el ruido baja unas 40 veces y queda al nivel de la cuantización. Además, con el `dt` del cuadro actual el ruido era unas 50 veces mayor cuando la derivada era grande que cuando era chica, como corresponde a un error proporcional a la señal. El filtro de `0,48 s` de la captura siguiente limpiaba la señal, pero en realidad estaba tapando este desfase.
 
 **La solución en el simulador.** Le pedí a Claude que corrigiera este error en el simulador y ahora funciona correctamente. La idea de la corrección es mandarle al PID el `dt` con el que se integró la física en la vuelta anterior, mientras el `dt` actual sigue usándose para avanzar la física:
 
