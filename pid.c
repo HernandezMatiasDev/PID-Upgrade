@@ -165,7 +165,7 @@ float PID_Compute(PIDController *pid, int32_t current_position, float delta_time
 
     // Calculamos p 
 
-    // Rampa: acerca el offset a 0 como máximo 'rate * dt' por ciclo
+    // Rampa
     if (pid->rate > 0.0f) 
     {
         float step = pid->rate * delta_time;
